@@ -1,0 +1,6 @@
+import sqlalchemy
+
+def load_to_postgres(df):
+    engine = sqlalchemy.create_engine('postgresql://postgres:12345678@localhost:5432/ecommerce')
+
+    df.to_sql('orders', engine, if_exists ='replace', index=False)
